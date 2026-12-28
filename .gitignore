@@ -40,3 +40,6 @@ build/
 
 input/sequins/system.yaml
 input/sequins/sequins/diagram/class-model/diagram.xcm
+
+# Ignore link to local wiki clone
+wiki/
