@@ -1,10 +1,10 @@
 metadata
     Title : Traveling Ego Vehicle State Machine Diagram
     Author : Leon Starr
-    Document ID : mint.tri.guidance.ego.td.30
+    Document ID : mint.guidance.ego.td.30
     /// Creation date : December 22, 2026
-    Modification date : December 22, 2026
-    Version : 0.1.0
+    Modification date : December 29, 2026
+    Version : 0.2.0
     Organization : Model Integration, LLC / www.modelint.com
     Copyright notice > MIT
     Organization logo > mint
@@ -12,10 +12,14 @@ domain Vehicle Guidance
 class Traveling Ego Vehicle
 interaction events
     Get into lane
-    Failed traversal
+    No lane change
+    Update active lane
+    Success
+    Failure
 completion events
-    Already in target lane
-    Invalid target lane
+    Lane change in progress
+    In new lane
+    No lane change
 --
 state DRIVING IN LANE
 activity
@@ -25,111 +29,32 @@ activity
     // In an expanded demo we would create a new instance of this class when transitioning
     // into the traveling behavior.
 transitions
-    Get into lane > Set destination
+    Get into lane > Initiate lane change
 --
-state Set destination( inside : Lane Division ID, outside : Lane Division ID, road segment : Road Segment ID )
+state Initiate lane change( target lane : Driving Lane )
 activity
-    // Get our active and target driving lanes
-    active dl .= /R151/Active Driving Lane
-    target dl .= Driving Lane( Inside division : ^inside, Outside division : ^outside, Road segment : ^road segment )
-
-    target dl?
-        Get into lane *> Multi Lane Maneuver( Completion turn signal : turn signal ) &R157 target el, /R160/Active Driving Lane
-    : Failed traversal ->
+    // Get our active driving lane
+    active dl .= /R151/Driving Lane
+    Initiate *> Multi Lane Maneuver &R157 ^target lane, active dl
+    Lane change in progress -> me
 transitions
-    Invalid taget lane > Reject lane change
-    Initially stop > APPROACHING ASSUMING STOP
-    Initially go > APPROACHING ASSUMING GO
-
+    Lane change in progress > ATTEMPTING LANE CHANGE
 --
-state APPROACHING ASSUMING STOP
+state ATTEMPTING LANE CHANGE
 activity
-    // Moving toward intersection assuming we will need to stop
-    DRIVING.Assume stopping at intersection()
+    // One or more lane changes are in progress
+    // which may or may not succeed
 transitions
-    Assume go > APPROACHING ASSUMING GO
-    Unsuccessful multi lane change > ABANDONING THIS APPROACH
-    Commit stop > HOLDING BEHIND INTERFACE
+    Success > Update active lane
+    Failure > Log failure
 --
-state APPROACHING ASSUMING GO
+state Update active lane
 activity
-    // Moving toward intersection under assumption that we can pass through without stopping
-    DRIVING.Assume going through intersection()
 transitions
-    Assume stop > APPROACHING ASSUMING STOP
-    Unsuccessful multi lane change > ABANDONING THIS APPROACH
-    Commit go > Check for lane change in progress
+    In new lane > DRIVING IN LANE
 --
-state ABANDONING THIS APPROACH
+state Log failure
 activity
-    Approach changed -> /R161/Planned Movement
 transitions
-    Movement abandoned > Create new approach
---
-state Create new approach( intersection : Intersection ID ) !*
-activity
-    EL inside division = /R160/ADL.Current lane inside division  // Now approaching from current EL
-    target XL, target RS .= ROUTE.Reroute at intersection(
-        EL: EL inside division, intersection: /R161/Movement.Intersection )
-    MOTION.Stop monitoring EL approach( lane: Target EL inside division, Road segment )
-    /R160/R63/MSAI Entrance Lane.Stop watching()
-    Approaching() -> *Entrance Lane Approach &R160 /R160/Active Driving Lane,
-        SAI_EL( Inside division: EL inside division, Road segment )
---
-state HOLDING BEHIND INTERFACE
-activity
-    // There is currently a hold at the interface, so we know
-    // that the EV cannot proceed past that point.
-    // But it can move up as far as it can without crossing it.
-transitions
-    Unsuccessful multi lane change > ABANDONING THIS APPROACH
-    EL open > Monitor stop go
-    Ego holding at interface > Turn after stop permitted
---
-state Turn after stop permitted
-activity
-    // Check to see if turn okay after stop
-    turn_after_stop .= /R161/Planned Movement/R65/R64/Turn After Stop Permitted?
-        Turn okay after stop -> : Wait for EL to open -> me
-transitions
-    Wait for EL to open > HOLDING BEHIND INTERFACE
-    Turn okay after stop > Check for lane change in progress
---
-state Check for lane change in progress
-activity
-    not Lane change pending?
-        Proceed along -> : Lane change in progress -> me
-transitions
-    Lane change in progress > LANE CHANGE COMPLETING
-    Proceed along > EXECUTING MOVEMENT
---
-state LANE CHANGE COMPLETING
-activity
-    // Abort so we can deal with success or failure
-    active mlm .= /R160/R157/MLM
-
-    // If it was clearing out during our transition, no problem
-    // we just sit tight and wait for the imminent success/fail
-    // event. Otherwise, Abort!
-    active mlm? active mlm.Abort requested.set()
-transitions
-    Successful multi lane change > EXECUTING MOVEMENT
-    Unsuccessful multi lane change > ABANDONING THIS APPROACH
---
-state EXECUTING MOVEMENT
-activity
-    Follow -> /R161/Planned Movement
-transitions
-    Follow complete > Cleared intersection
-    Approach from interface > Monitor stop go
-    Movement abandoned > Failed approach
---
-state Cleared intersection !*
-activity
-    Turn in connector? PANEL.Indicate( direction : .cancel )
-    /R160/SAI Entrance Lane/R63/MSAI Entrance Lane.Stop watching()
---
-state Failed approach( intersection : Intersection ID ) !*
-activity
-    // Log failed approach
+    No lane change > DRIVING IN LANE
 --

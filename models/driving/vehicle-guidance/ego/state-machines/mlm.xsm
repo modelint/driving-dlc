@@ -21,7 +21,7 @@ completion events
     Success
 --
 initial transitions
-    Get into lane > Set maneuver direction
+    Initiate > Set maneuver direction
 --
 state Set maneuver direction
 activity
