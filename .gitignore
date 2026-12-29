@@ -38,8 +38,8 @@ build/
 *.egg-info/
 .eggs/
 
-input/sequins/system.yaml
-input/sequins/sequins/diagram/class-model/diagram.xcm
+models/sequins/system.yaml
+models/sequins/sequins/diagram/class-model/diagram.xcm
 
 # Ignore link to local wiki clone
 wiki/

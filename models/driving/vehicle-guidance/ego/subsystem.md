@@ -1,0 +1,24 @@
+The Ego Subsystem models both the Ego Vehicle's general context (is it on the road or is it in a parking lot?) as well
+as the dynamic relationships necessary to characterize a specific maneuver.
+
+#### General context
+
+How do we establish the difference between an Ego Vehicle that is on the road vs. off-road? By formalizing relationships
+to certain elements defined in the [[Road Subsystem|Road-Class-Model]]! For example, an Ego Vehicle on a Road (relationship R150) is, by
+definition, an On Road Ego Vehicle. If it is in a Driving Lane (relationship R151) it is defined as a Traveling Ego
+Vehicle with an Active Driving Lane.
+
+#### High level maneuver
+
+When the Ego Vehicle performs a high level maneuver, such as a lane change or an intersection approach (or even both
+simultaneously), it develops additional relationships with elements in the immediate driving environment. In the case of
+a lane change, these elements happen to be defined in the [[Road Subsystem|Road-Class-Model]].
+
+For example, our Traveling Ego Vehicle is assigned a target Driving Lane (relationship R157). This relationship is
+manifested as the Multi Lane Maneuver class. An instance of this class comes into existence and then executes each
+necessary Driving Lane Change until either the target is attained, in which case the target lane becomes the new Active
+Driving Lane, or it fails in one of numerous scenarios. In either case, the Multi Lane Maneuver instance terminates
+(deletes itself) upon completion.
+
+Since the Ego Vehicle is typically in motion, it is continually developing relationships in this manner. Note however,
+that the available relationships depend entirely on the immediate driving environment.
