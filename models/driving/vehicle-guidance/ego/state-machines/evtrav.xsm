@@ -29,7 +29,7 @@ activity
 transitions
     Get into lane > Initiate lane change
 --
-state Initiate lane change( target lane : Driving Lane )
+state Initiate lane change( target lane : Driving Lane.1 )
 activity
     // Get our active driving lane
     Initiate -> *Multi Lane Maneuver( ) &R157 ^target lane, me

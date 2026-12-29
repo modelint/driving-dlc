@@ -1,10 +1,10 @@
 metadata
     Title : Approach State Machine Diagram
     Author : Leon Starr
-    Document ID : mint.tri.guidance.ego.td.31
+    Document ID : mint.guidance.ego.td.31
     /// Creation date : December 22, 2026
-    Modification date : December 23, 2026
-    Version : 0.2.0
+    Modification date : December 29, 2026
+    Version : 0.2.1
     Organization : Model Integration, LLC / www.modelint.com
     Copyright notice > MIT
     Organization logo > mint
@@ -34,14 +34,9 @@ activity
     // Tell the Traveling Ego Vehicle to get into the target lane and
     // proceed to the next state
 
-    target lane .= /R180/Driving Lane
+    tl .= /R180/Driving Lane
 
-    Get into lane(
-        inside: target lane.Inside division,
-        outside: target lane.Outside division,
-        road segment: target lane.Road segment
-    ) -> Traveling Ego Vehicle(1)
-
+    Get into lane( target lane : tl ) -> Traveling Ego Vehicle(1)
     Traversal requested -> me
 transitions
     Traversal requested > TRAVERSAL IN PROGRESS
