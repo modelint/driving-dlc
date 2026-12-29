@@ -4,7 +4,7 @@ metadata
     Document ID : mint.guidance.ego.td.30
     /// Creation date : December 22, 2026
     Modification date : December 29, 2026
-    Version : 0.2.0
+    Version : 0.2.1
     Organization : Model Integration, LLC / www.modelint.com
     Copyright notice > MIT
     Organization logo > mint
@@ -12,8 +12,6 @@ domain Vehicle Guidance
 class Traveling Ego Vehicle
 interaction events
     Get into lane
-    No lane change
-    Update active lane
     Success
     Failure
 completion events
@@ -34,8 +32,7 @@ transitions
 state Initiate lane change( target lane : Driving Lane )
 activity
     // Get our active driving lane
-    active dl .= /R151/Driving Lane
-    Initiate *> Multi Lane Maneuver &R157 ^target lane, active dl
+    Initiate -> *Multi Lane Maneuver( ) &R157 ^target lane, me
     Lane change in progress -> me
 transitions
     Lane change in progress > ATTEMPTING LANE CHANGE

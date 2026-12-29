@@ -2,15 +2,15 @@ metadata
     Title : Multi Lane Maneuver State Machine Diagram
     Author : Leon Starr
     Document ID : mint.guidance.ego.td.18a
-    Modification date : December 18, 2026
-    Version : 1.0.3
+    Modification date : December 29, 2026
+    Version : 1.0.4
     Organization : Model Integration, LLC / www.modelint.com
     Copyright notice > MIT
     Organization logo > mint
 domain Vehicle Guidance
 class Multi Lane Maneuver
 interaction events
-    Get into lane
+    Initiate
     Lane changed
     Cannot complete
 completion events
