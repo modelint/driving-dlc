@@ -2,9 +2,9 @@ metadata
     Title : Road Subsystem / Vehicle Guidance Domain
     Author : Leon Starr
     Document ID : mint.aumovio.guidance.road.td.1a
-    Version : 0.3.3
+    Version : 0.3.4
     /// Creation date : December 8, 2026
-    Modification date : December 28, 2026
+    Modification date : December 30, 2026
     Organization : Model Integration, LLC / www.modelint.com
     Organization logo > mint
 domain Vehicle Guidance, VG
