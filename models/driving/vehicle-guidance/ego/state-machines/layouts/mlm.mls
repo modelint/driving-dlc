@@ -14,7 +14,7 @@ nodes
     Unsuccessful multi lane maneuver 2,5
     Successful multi lane maneuver 2,2
 connectors
-    +Get into lane : t|Set maneuver direction
+    +Initiate : t|Set maneuver direction
     +Start maneuver-1 : b|Set maneuver direction : t*|Initialize next maneuver
     -Already there.3-3 : l|Set maneuver direction : l|Successful multi lane maneuver : L1
     +Success-2 : b*|Initialize next maneuver : t|Successful multi lane maneuver

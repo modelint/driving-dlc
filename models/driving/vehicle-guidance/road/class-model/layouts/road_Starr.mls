@@ -29,5 +29,6 @@ connectors
     -R22.2 : +/2 l|Lane : +/1 l+2|Road Segment : L2
     +R23 : -/2 t|Right Road Edge : -/2 r-2|Road Segment
     -R24 : -/2 t|Left Road Edge : -/2 l-2|Road Segment
+    +OR34.2 : -/1 t+2|Driving Lane : -/1 r+2|Driving Lane : L14R-2 L7R-2
     -OR37.2 : -/1 l-2|Lane Division : -/1 b-2|Lane Division : L3R-3 L6R-2
     +R41.2 : -/1 r|Road Edge : +/1 r|Lane Division : L6

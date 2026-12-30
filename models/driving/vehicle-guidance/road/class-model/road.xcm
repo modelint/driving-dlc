@@ -35,7 +35,7 @@ Dedicated Bike, and Exclusion Lanes.
 attributes
     Inside division : Lane Division ID {I, R10}
     Outside division : Lane Division ID {I, R10}
-    Road segment : Road Segment ID {I, R10}
+    Road segment : Road Segment ID {I, I2, R10}
     Bike sharing : Boolean
     --
     Whether or not bicycle traffic is explicitly permitted to share the Driving Lane. By explicit, we mean that
@@ -43,6 +43,7 @@ attributes
 
     <driving-lane-shared-bike.jpg>
     --
+    Lane number : Lane Number {I2, OR34}
 --
 class Lane
 description
@@ -397,6 +398,10 @@ relationships
     --
     Similar to R23, but on the left
     --
+--
+    OR34
+    innermost / outermost, Driving Lane
+    Lane number : I2
 --
     OR37
     innermost / outermost, Lane Division

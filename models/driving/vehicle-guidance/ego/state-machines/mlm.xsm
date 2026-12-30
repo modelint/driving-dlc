@@ -53,17 +53,18 @@ activity
     ego dl .= /R157/R151/Driving Lane
     target dl .= /R157/Driving Lane
     // Whether or not an abort was requested, report success if if we ended up in the target EL
-    (ego dl == target dl) ? Success -> me :
+    ego dl == target dl? Success -> me :
         // If an abort is requested, report failure
-        Abort requested? Abort requested -> me : {
+        Abort requested? Abort requested -> me :
             // Initiate the next lane change
-            active_lcs .= /R157/EVTRAV.LCS  // In a future version we should check to verify that we obtain the instance
-            next dl .= ego dl.Adjacent DL( Direction,  lcs: active_lcs )
-            next dl? {
-                Shift lane -> *Driving Lane Change( ) &R152 next dl
-                Lane change in process -> me
-            } : Abort requested -> me
-    }
+            Direction == .inner?
+                next dl .= ego dl/R10/R19/R21/is inside adjacent to/Lane Division
+                next dl .= ego dl/R29/OR34/descending/R29/Driving Lane( in.lcs ) :
+                next dl .= /R29/OR34/ascending/R29/Driving Lane( in.lcs )
+                next dl? {
+                    Shift lane -> *Driving Lane Change( ) &R152 next dl
+                    Lane change in process -> me
+                } : Abort requested -> me
 transitions
     Lane change in process > CHANGING DRIVING LANE
     Abort requested > Unsuccessful multi lane maneuver
