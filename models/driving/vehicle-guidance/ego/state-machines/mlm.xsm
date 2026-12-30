@@ -58,9 +58,7 @@ activity
         Abort requested? Abort requested -> me :
             // Initiate the next lane change
             Direction == .inner?
-                next dl .= ego dl/R10/R19/R21/is inside adjacent to/Lane Division
-                next dl .= ego dl/R29/OR34/descending/R29/Driving Lane( in.lcs ) :
-                next dl .= /R29/OR34/ascending/R29/Driving Lane( in.lcs )
+                next dl .= ego dl/OR34/innermost/Driving Lane : next dl .= ego dl/OR34/outermost/Driving Lane
                 next dl? {
                     Shift lane -> *Driving Lane Change( ) &R152 next dl
                     Lane change in process -> me
